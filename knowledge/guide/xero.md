@@ -185,7 +185,11 @@ when player_join {
 - Множественный аргумент: `send_message("a")`, `send_message(["a", n])`, блока не требует.
 - `_` — пустая клетка, в слотовом аргументе пустой стек; посреди сетки обязателен, хвост дополняется сам.
 - `x = действие(…)`: `x` занимает аргумент-переменную. Дописать в список: `append_value(l, 5)` = `l = append_value(l, 5)` = `l = append_value(5)`, несколько — `append_value(l, [5, 6])`.
-- Правка на месте без `x =`: `remove_list_value(l, 1)` = `l = remove_list_value(l, 1)`. Так же `remove_list_value_at_index(l, 1)`, `insert_list_value`, `set_list_value`, `trim_list`, `sort_any_list`, `reverse_list`, `remove_map_entry(m, k)`, `set_map_value`, `sort_any_map`, `set_item_lore(x, "t")`. Куда положить удалённое — только по имени: `removed_value: r`.
+- Правка на месте без `x =`: `remove_list_value(l, 1)` = `l = remove_list_value(l, 1)`. Так же `remove_list_value_at_index(l, 1)`, `insert_list_value`, `set_list_value`, `trim_list`, `sort_any_list`, `reverse_list`, `remove_map_entry(m, k)`, `set_map_value`, `sort_any_map`, `set_item_lore(x, "t")`. Удалённое — разложением: `r, l = l.remove_list_value_at_index(1)`, или по имени `removed_value: r`.
+- Несколько результатов — разложением, в порядке сервера: `x, y, z = p.get_all_coordinates()` (ещё `yaw, pitch`),
+  `x, y, z = v.get_vector_all_components()`, `k, v = m.get_map_entry_by_index(0)`, `k, v = m.get_map_random_entry()`,
+  `hit, block, face, uuid = raycast_result(start, 10, 0.5)`, `old, m = m.put_map_value(k, 1)`, `status, vars = cell_get_variables(c)`.
+  `_` пропускает переменную, хвост можно не писать: `x, _, z = p.get_all_coordinates()`. Одна переменная слева у такого действия — ошибка.
 - Действие с результатом — значение в аргументе, тексте, формуле (+1 блок). С телом нельзя.
 
 Слоты: «Текст» берёт всё, «Число» — текст с числом или `%`, «Предмет», «Звук», «Вектор», «Частица» — текст, «Блок» — текст и предмет, «Местоположение» — только себя. Неверный литерал — ошибка, неверная переменная — предупреждение.

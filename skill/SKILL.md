@@ -74,7 +74,7 @@ when player_chat {
 - **Значения:** `"&aтекст ${x + 1} %player%"`, `mm"<red>x"`, `5s 500ms 20t` (голое число в `wait` это тики), `loc(x, y, z, yaw, pitch)`, `vec(x, y, z)`, `item(id, 3)`, `block(id)`, `sound(id)`, `particle(id, count: 5)`, `potion(id)`, `[a, 2]`, `{"k": a}`, `value.location`.
 - **Цели перед вызовом:** `@all`, `@default`, `@killer`, `@victim`, `@current`, `@last`: `@last set_display_scale(vec(2, 2, 2))`, `x = @victim value.current_health`, `"${@killer value.name}"`.
 - **Условия:** `if is_sneaking() and not has_item(item(stone)) { }`. Выборка: `entity_by_name("x")`, затем `@current …`, затем `reset()`.
-- **Действия с результатом:** `y = shift_coordinate(l, 5, type: y)`. Имена из нескольких категорий с приставкой: `player.teleport`, `entity.remove`. Имя с пробелом или плейсхолдером в обратных кавычках.
+- **Действия с результатом:** `y = shift_coordinate(l, 5, type: y)`. Несколько результатов — разложением: `x, y, z = p.get_all_coordinates()`, `k, v = m.get_map_entry_by_index(0)`, `_` пропускает. Имена из нескольких категорий с приставкой: `player.teleport`, `entity.remove`. Имя с пробелом или плейсхолдером в обратных кавычках.
 
 ## Ловушки
 

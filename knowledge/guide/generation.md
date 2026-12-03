@@ -148,8 +148,8 @@ func shell(center: location, radius: number, shell_block: block) {
     }
 }
 func walls(first_corner: location, shell_block: location, wall_block: block) {
-    get_all_coordinates(first_corner, x1, y1, z1)
-    get_all_coordinates(shell_block, x2, y2, z2)
+    x1, y1, z1 = first_corner.get_all_coordinates()
+    x2, y2, z2 = shell_block.get_all_coordinates()
     set_region(wall_block, first_corner, loc(x2, y2, z1))
     set_region(wall_block, loc(x2, y1, z1), shell_block)
     set_region(wall_block, shell_block, loc(x1, y1, z2))

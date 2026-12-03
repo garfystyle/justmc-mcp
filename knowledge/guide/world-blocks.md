@@ -115,7 +115,7 @@ func points() {
     above = shift_coordinate(feet, 3, type: y)
     ahead = shift_location_in_direction(value.eye_location, 5)
     sea = set_coordinate(feet, 63, type: y)
-    get_all_coordinates(above, x, y, z)
+    x, y, z = above.get_all_coordinates()
     send_message("${x} ${y} ${z}, до точки ${locations_distance(feet, ahead)}")
     set_block([ahead, sea], block(glowstone))
 }
